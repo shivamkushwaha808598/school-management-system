@@ -120,12 +120,12 @@ const AdminDashboard = () => {
   return (
     <div style={{ maxWidth: '1150px', margin: '0 auto', padding: '24px', fontFamily: 'sans-serif' }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '16px', marginBottom: '24px' }}>
-        <div>
-          <h1 style={{ margin: 0 }}>Admin Control Panel</h1>
-          <p style={{ margin: '4px 0 0', color: '#475569' }}>Logged in as: <strong>{user.name}</strong> ({user.email})</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', borderBottom: '2px solid #e2e8f0', paddingBottom: '16px', marginBottom: '24px' }}>
+        <div style={{ minWidth: '220px', flex: '1 1 auto' }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(1.35rem, 4vw, 1.85rem)', lineHeight: 1.25 }}>Admin Control Panel</h1>
+          <p style={{ margin: '6px 0 0', color: '#475569', fontSize: '14px', wordBreak: 'break-word' }}>Logged in as: <strong>{user.name}</strong> ({user.email})</p>
         </div>
-        <button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+        <button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', flexShrink: 0 }}>
           Logout
         </button>
       </div>
@@ -298,6 +298,7 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
 
 
 
