@@ -4,6 +4,17 @@ const { pool: db } = require('../config/db');
 const { protect, authorizeRoles } = require('../middleware/authMiddleware');
 
 const router = express.Router();
+
+// Auto-ensure paid_amount column exists in connected database
+(async () => {
+  try {
+    await db.query("ALTER TABLE fees ADD COLUMN paid_amount DECIMAL(10,2) DEFAULT 0");
+    await db.query("UPDATE fees SET paid_amount = amount WHERE status = 'Paid' AND (paid_amount IS NULL OR paid_amount = 0)");
+  } catch (e) {
+    // Ignore if column already exists
+  }
+})();
+
 router.use(protect, authorizeRoles('admin'));
 
 router.get('/stats', async (req, res) => {
@@ -139,3 +150,4 @@ router.get('/enquiries', async (req, res) => {
 });
 
 module.exports = router;
+
