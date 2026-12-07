@@ -87,6 +87,16 @@ const AdminDashboard = () => {
     }
   };
 
+  const handleChangeStudentClass = async (studentId, newClassId) => {
+    try {
+      const res = await API.put(`/admin/users/${studentId}/class`, { class_id: newClassId || null });
+      showAlert('success', res.data.message || 'छात्र की क्लास बदल दी गई।');
+      loadAllData();
+    } catch (err) {
+      showAlert('error', err.response?.data?.message || 'क्लास बदलने में एरर आया।');
+    }
+  };
+
   const handleDeleteUser = async (id, label) => {
     if (!window.confirm(`क्या आप वाकई "${label}" को डिलीट करना चाहते हैं?`)) return;
     try {
@@ -301,30 +311,30 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Quick Global Search Bar (By Roll Number, Student Name, Father Name, Class) */}
-      <div style={{ ...cardStyle, background: '#f8fafc', border: '2px solid #cbd5e1' }}>
-        <h3 style={{ marginTop: 0, marginBottom: '10px', color: '#0f172a' }}>Quick Student & Fee Search (Roll No. / Name / Father's Name)</h3>
+      {/* Class-wise Student & Fee Search Bar */}
+      <div style={{ ...cardStyle, background: '#f0f9ff', border: '2px solid #7dd3fc' }}>
+        <h3 style={{ marginTop: 0, marginBottom: '10px', color: '#0369a1' }}>Class-wise Student & Fee Search (पहले क्लास चुनें, फिर नाम या रोल नंबर खोजें)</h3>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-          <input
-            type="text"
-            placeholder="Search by Roll Number, Student Name, or Father's Name..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            style={{ flex: '2 1 260px', padding: '10px', borderRadius: '6px', border: '1px solid #94a3b8', fontSize: '15px' }}
-          />
           <select
             value={selectedClassFilter}
             onChange={e => setSelectedClassFilter(e.target.value)}
-            style={{ flex: '1 1 180px', padding: '10px', borderRadius: '6px', border: '1px solid #94a3b8', fontSize: '15px' }}
+            style={{ flex: '1 1 200px', padding: '10px', borderRadius: '6px', border: '2px solid #0284c7', fontSize: '15px', fontWeight: 'bold', background: '#fff' }}
           >
-            <option value="">-- All Classes (1 to 12) --</option>
+            <option value="">-- Step 1: All Classes (1 to 12) --</option>
             {classes.map(c => (
               <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>
             ))}
           </select>
+          <input
+            type="text"
+            placeholder="Step 2: चुनी हुई क्लास में Roll No., Name या Father's Name लिखें..."
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            style={{ flex: '2 1 280px', padding: '10px', borderRadius: '6px', border: '1px solid #94a3b8', fontSize: '15px' }}
+          />
           {(searchQuery || selectedClassFilter) && (
-            <button onClick={() => { setSearchQuery(''); setSelectedClassFilter(''); }} style={{ padding: '10px 16px', background: '#64748b', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
-              Clear Filter
+            <button onClick={() => { setSearchQuery(''); setSelectedClassFilter(''); }} style={{ padding: '10px 16px', background: '#475569', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold' }}>
+              Reset Search
             </button>
           )}
         </div>
@@ -416,6 +426,52 @@ const AdminDashboard = () => {
             <button style={btnStyle} type="submit">Publish Notice</button>
           </form>
         </div>
+      </div>
+
+      {/* Manage Active Students & Assign / Change Class */}
+      <div style={cardStyle}>
+        <h3 style={{ marginTop: 0, color: '#0369a1' }}>
+          Manage Students & Assign / Change Class ({filteredStudents.length} Students{selectedClassFilter ? ' in Selected Class' : ''})
+        </h3>
+        {filteredStudents.length === 0 ? <p>इस क्लास या सर्च में कोई छात्र नहीं मिला।</p> : (
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
+            <thead>
+              <tr style={{ background: '#e0f2fe', textAlign: 'left' }}>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Roll No.</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Student Name</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Father's Name</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Assign / Change Class</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredStudents.map(s => (
+                <tr key={s.id}>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.roll_number || 'N/A'}</td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.name}<br /><small style={{ color: '#64748b', fontWeight: 'normal' }}>{s.email}</small></td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>{s.father_name || 'N/A'}</td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
+                    <select
+                      value={s.class_id || ''}
+                      onChange={e => handleChangeStudentClass(s.id, e.target.value)}
+                      style={{ padding: '6px', borderRadius: '4px', border: '1px solid #0284c7', minWidth: '170px', fontWeight: 'bold' }}
+                    >
+                      <option value="">-- Not Assigned (Select Class) --</option>
+                      {classes.map(c => (
+                        <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>
+                      ))}
+                    </select>
+                  </td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
+                    <button onClick={() => handleDeleteUser(s.id, s.name)} style={{ padding: '4px 8px', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}>
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
       {/* Fee Management Table (Searchable by Roll No, Name, Father Name + Installment + Fine + Adjust) */}
@@ -752,3 +808,4 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
