@@ -285,7 +285,7 @@ const AdminDashboard = () => {
           <h1 style={{ margin: 0, fontSize: 'clamp(1.35rem, 4vw, 1.85rem)', lineHeight: 1.25 }}>Admin Control Panel (Class 1 – 12)</h1>
           <p style={{ margin: '6px 0 0', color: '#475569', fontSize: '14px', wordBreak: 'break-word' }}>Logged in as: <strong>{user.name}</strong> ({user.email})</p>
         </div>
-        <button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', flexShrink: 0 }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}><a href="/class-directory" style={{ padding: '8px 14px', background: '#0284c7', color: '#fff', textDecoration: 'none', borderRadius: '6px', fontWeight: 'bold', fontSize: '14px' }}>Class & Section Directory</a><button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', flexShrink: 0 }}>
           Logout
         </button>
       </div>
@@ -864,5 +864,6 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
 
 

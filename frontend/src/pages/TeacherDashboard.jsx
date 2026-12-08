@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import API from '../api/axios';
 
 const TeacherDashboard = () => {
@@ -13,7 +13,7 @@ const TeacherDashboard = () => {
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // 1. टीचर की क्लासेस और नोटिस लोड करें
+  // 1. à¤Ÿà¥€à¤šà¤° à¤•à¥€ à¤•à¥à¤²à¤¾à¤¸à¥‡à¤¸ à¤”à¤° à¤¨à¥‹à¤Ÿà¤¿à¤¸ à¤²à¥‹à¤¡ à¤•à¤°à¥‡à¤‚
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -29,14 +29,14 @@ const TeacherDashboard = () => {
       } catch (err) {
         setMessage({
           type: 'error',
-          text: err.response?.data?.message || 'डेटा लोड करने में समस्या आई।',
+          text: err.response?.data?.message || 'à¤¡à¥‡à¤Ÿà¤¾ à¤²à¥‹à¤¡ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤¸à¤®à¤¸à¥à¤¯à¤¾ à¤†à¤ˆà¥¤',
         });
       }
     };
     fetchInitialData();
   }, []);
 
-  // 2. चुनी गई क्लास के स्टूडेंट्स लोड करें
+  // 2. à¤šà¥à¤¨à¥€ à¤—à¤ˆ à¤•à¥à¤²à¤¾à¤¸ à¤•à¥‡ à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿà¥à¤¸ à¤²à¥‹à¤¡ à¤•à¤°à¥‡à¤‚
   useEffect(() => {
     if (!selectedClass) {
       setStudents([]);
@@ -50,7 +50,7 @@ const TeacherDashboard = () => {
         const res = await API.get(`/teacher/classes/${selectedClass}/students`);
         setStudents(res.data);
 
-        // सभी स्टूडेंट्स को डिफ़ॉल्ट 'Present' सेट करें
+        // à¤¸à¤­à¥€ à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿà¥à¤¸ à¤•à¥‹ à¤¡à¤¿à¤«à¤¼à¥‰à¤²à¥à¤Ÿ 'Present' à¤¸à¥‡à¤Ÿ à¤•à¤°à¥‡à¤‚
         const initialStatus = {};
         res.data.forEach((stu) => {
           initialStatus[stu.id] = 'Present';
@@ -59,7 +59,7 @@ const TeacherDashboard = () => {
       } catch (err) {
         setMessage({
           type: 'error',
-          text: err.response?.data?.message || 'स्टूडेंट्स लोड करने में समस्या आई।',
+          text: err.response?.data?.message || 'à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿà¥à¤¸ à¤²à¥‹à¤¡ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤¸à¤®à¤¸à¥à¤¯à¤¾ à¤†à¤ˆà¥¤',
         });
       } finally {
         setLoadingStudents(false);
@@ -91,11 +91,11 @@ const TeacherDashboard = () => {
         date,
         records,
       });
-      setMessage({ type: 'success', text: res.data.message || 'अटेंडेंस सेव हो गई।' });
+      setMessage({ type: 'success', text: res.data.message || 'à¤…à¤Ÿà¥‡à¤‚à¤¡à¥‡à¤‚à¤¸ à¤¸à¥‡à¤µ à¤¹à¥‹ à¤—à¤ˆà¥¤' });
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err.response?.data?.message || 'अटेंडेंस सबमिट करने में एरर आया।',
+        text: err.response?.data?.message || 'à¤…à¤Ÿà¥‡à¤‚à¤¡à¥‡à¤‚à¤¸ à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤à¤°à¤° à¤†à¤¯à¤¾à¥¤',
       });
     } finally {
       setSubmitting(false);
@@ -114,10 +114,10 @@ const TeacherDashboard = () => {
         <div>
           <h1 style={{ margin: 0 }}>Teacher Dashboard</h1>
           <p style={{ margin: '4px 0 0', color: '#4b5563' }}>
-            स्वागत है, <strong>{user.name}</strong> ({user.email})
+            à¤¸à¥à¤µà¤¾à¤—à¤¤ à¤¹à¥ˆ, <strong>{user.name}</strong> ({user.email})
           </p>
         </div>
-        <button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}><a href="/class-directory" style={{ padding: '8px 14px', background: '#0284c7', color: '#fff', textDecoration: 'none', borderRadius: '6px', fontWeight: 'bold', fontSize: '14px' }}>Class & Section Student Directory</a><button onClick={handleLogout} style={{ padding: '8px 16px', background: '#dc2626', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
           Logout
         </button>
       </div>
@@ -143,7 +143,7 @@ const TeacherDashboard = () => {
         <h2 style={{ marginTop: 0 }}>Mark Daily Attendance</h2>
 
         {classes.length === 0 ? (
-          <p style={{ color: '#b91c1c' }}>आपको अभी तक कोई क्लास असाइन नहीं की गई है। Admin से संपर्क करें।</p>
+          <p style={{ color: '#b91c1c' }}>à¤†à¤ªà¤•à¥‹ à¤…à¤­à¥€ à¤¤à¤• à¤•à¥‹à¤ˆ à¤•à¥à¤²à¤¾à¤¸ à¤…à¤¸à¤¾à¤‡à¤¨ à¤¨à¤¹à¥€à¤‚ à¤•à¥€ à¤—à¤ˆ à¤¹à¥ˆà¥¤ Admin à¤¸à¥‡ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚à¥¤</p>
         ) : (
           <form onSubmit={handleSubmitAttendance}>
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '20px' }}>
@@ -175,9 +175,9 @@ const TeacherDashboard = () => {
             </div>
 
             {loadingStudents ? (
-              <p>स्टूडेंट्स लोड हो रहे हैं...</p>
+              <p>à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿà¥à¤¸ à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚...</p>
             ) : students.length === 0 ? (
-              <p style={{ color: '#6b7280' }}>इस क्लास में अभी कोई स्टूडेंट रजिस्टर्ड नहीं है।</p>
+              <p style={{ color: '#6b7280' }}>à¤‡à¤¸ à¤•à¥à¤²à¤¾à¤¸ à¤®à¥‡à¤‚ à¤…à¤­à¥€ à¤•à¥‹à¤ˆ à¤¸à¥à¤Ÿà¥‚à¤¡à¥‡à¤‚à¤Ÿ à¤°à¤œà¤¿à¤¸à¥à¤Ÿà¤°à¥à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤</p>
             ) : (
               <>
                 <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px' }}>
@@ -240,7 +240,7 @@ const TeacherDashboard = () => {
                     fontWeight: 'bold',
                   }}
                 >
-                  {submitting ? 'सेव हो रहा है...' : 'Save Attendance'}
+                  {submitting ? 'à¤¸à¥‡à¤µ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ...' : 'Save Attendance'}
                 </button>
               </>
             )}
@@ -252,7 +252,7 @@ const TeacherDashboard = () => {
       <div>
         <h3>Teacher Notices</h3>
         {notices.length === 0 ? (
-          <p>कोई नोटिस उपलब्ध नहीं है।</p>
+          <p>à¤•à¥‹à¤ˆ à¤¨à¥‹à¤Ÿà¤¿à¤¸ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤</p>
         ) : (
           notices.map((n) => (
             <div key={n.id} style={{ padding: '12px 16px', border: '1px solid #e5e7eb', borderLeft: '4px solid #16a34a', borderRadius: '6px', marginBottom: '12px' }}>
