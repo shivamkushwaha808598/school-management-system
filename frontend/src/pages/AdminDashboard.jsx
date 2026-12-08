@@ -97,6 +97,16 @@ const AdminDashboard = () => {
     }
   };
 
+  const handleChangeStudentClass = async (studentId, newClassId) => {
+    try {
+      const res = await API.put(`/admin/users/${studentId}/class`, { class_id: newClassId || null });
+      showAlert('success', res.data.message || 'छात्र की क्लास बदल दी गई।');
+      loadAllData();
+    } catch (err) {
+      showAlert('error', err.response?.data?.message || 'क्लास बदलने में एरर आया।');
+    }
+  };
+
   const handleDeleteUser = async (id, label) => {
     if (!window.confirm(`क्या आप वाकई "${label}" को डिलीट करना चाहते हैं?`)) return;
     try {
@@ -426,6 +436,52 @@ const AdminDashboard = () => {
             <button style={btnStyle} type="submit">Publish Notice</button>
           </form>
         </div>
+      </div>
+
+      {/* Manage Active Students & Assign / Change Class */}
+      <div style={cardStyle}>
+        <h3 style={{ marginTop: 0, color: '#0369a1' }}>
+          Manage Students & Assign / Change Class ({filteredStudents.length} Students{selectedClassFilter ? ' in Selected Class' : ''})
+        </h3>
+        {filteredStudents.length === 0 ? <p>इस क्लास या सर्च में कोई छात्र नहीं मिला।</p> : (
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
+            <thead>
+              <tr style={{ background: '#e0f2fe', textAlign: 'left' }}>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Roll No.</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Student Name</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Father's Name</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Assign / Change Class</th>
+                <th style={{ padding: '8px', border: '1px solid #cbd5e1' }}>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredStudents.map(s => (
+                <tr key={s.id}>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.roll_number || 'N/A'}</td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.name}<br /><small style={{ color: '#64748b', fontWeight: 'normal' }}>{s.email}</small></td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>{s.father_name || 'N/A'}</td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
+                    <select
+                      value={s.class_id || ''}
+                      onChange={e => handleChangeStudentClass(s.id, e.target.value)}
+                      style={{ padding: '6px', borderRadius: '4px', border: '1px solid #0284c7', minWidth: '170px', fontWeight: 'bold' }}
+                    >
+                      <option value="">-- Not Assigned (Select Class) --</option>
+                      {classes.map(c => (
+                        <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>
+                      ))}
+                    </select>
+                  </td>
+                  <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
+                    <button onClick={() => handleDeleteUser(s.id, s.name)} style={{ padding: '4px 8px', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}>
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
       {/* Manage Active Students & Assign / Change Class */}
@@ -808,4 +864,5 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
 
