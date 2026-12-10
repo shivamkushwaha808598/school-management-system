@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../api/axios';
 
@@ -23,9 +23,9 @@ const Login = () => {
       if (data.user.role === 'admin') navigate('/admin');
       else if (data.user.role === 'teacher') navigate('/teacher');
       else if (data.user.role === 'student') navigate('/student');
-      else setError('इस रोल के लिए डैशबोर्ड उपलब्ध नहीं है।');
+      else setError('à¤‡à¤¸ à¤°à¥‹à¤² à¤•à¥‡ à¤²à¤¿à¤ à¤¡à¥ˆà¤¶à¤¬à¥‹à¤°à¥à¤¡ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤');
     } catch (err) {
-      setError(err.response?.data?.message || 'लॉगिन फेल हो गया, सर्वर चेक करें।');
+      setError(err.response?.data?.message || 'à¤²à¥‰à¤—à¤¿à¤¨ à¤«à¥‡à¤² à¤¹à¥‹ à¤—à¤¯à¤¾, à¤¸à¤°à¥à¤µà¤° à¤šà¥‡à¤• à¤•à¤°à¥‡à¤‚à¥¤');
     } finally {
       setLoading(false);
     }
@@ -57,7 +57,7 @@ const Login = () => {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             style={{ width: '100%', padding: '8px', marginTop: '4px', boxSizing: 'border-box' }}
           />
         </div>
@@ -67,7 +67,7 @@ const Login = () => {
           disabled={loading}
           style={{ width: '100%', padding: '10px', background: '#2563eb', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
         >
-          {loading ? 'लॉगिन हो रहा है...' : 'Login'}
+          {loading ? 'à¤²à¥‰à¤—à¤¿à¤¨ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆ...' : 'Login'}
         </button>
       </form>
     </div>

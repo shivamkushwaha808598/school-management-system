@@ -100,12 +100,25 @@ code,
   font-family: var(--mono);
   display: inline-flex;
   border-radius: 4px;
-  color: var(--text-h);
+  color:rgb(85, 244, 233);
 }
 
 code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
-  background: var(--code-bg);
+  background: rgb(189, 235, 97);
+}
+
+:root,
+html,
+body,
+select,
+select option,
+option,
+input,
+textarea {
+  color-scheme: light !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
 }
