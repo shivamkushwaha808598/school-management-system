@@ -325,7 +325,7 @@ const AdminDashboard = () => {
       <div style={{ ...cardStyle, background: '#f0f9ff', border: '2px solid #7dd3fc' }}>
         <h3 style={{ marginTop: 0, marginBottom: '10px', color: '#0369a1' }}>Class-wise Student & Fee Search (पहले क्लास चुनें, फिर नाम या रोल नंबर खोजें)</h3>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-          <select
+          <select className="force-dark-select"
             value={selectedClassFilter}
             onChange={e => setSelectedClassFilter(e.target.value)}
             style={{ flex: '1 1 200px', padding: '10px', borderRadius: '6px', border: '2px solid #0284c7', fontSize: '15px', fontWeight: 'bold', background: '#fff' }}
@@ -355,7 +355,7 @@ const AdminDashboard = () => {
         <div style={{ ...cardStyle, marginBottom: 0 }}>
           <h3 style={{ marginTop: 0 }}>Add Student / Teacher</h3>
           <form onSubmit={handleCreateUser}>
-            <select style={inputStyle} value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value })}>
               <option value="student">Student</option>
               <option value="teacher">Teacher</option>
             </select>
@@ -364,7 +364,7 @@ const AdminDashboard = () => {
               <>
                 <input style={inputStyle} placeholder="Father's Name (पिता का नाम)" required value={userForm.father_name} onChange={e => setUserForm({ ...userForm, father_name: e.target.value })} />
                 <input style={inputStyle} placeholder="Roll Number (e.g. 101)" required value={userForm.roll_number} onChange={e => setUserForm({ ...userForm, roll_number: e.target.value })} />
-                <select style={inputStyle} required value={userForm.class_id} onChange={e => setUserForm({ ...userForm, class_id: e.target.value })}>
+                <select className="force-dark-select" style={inputStyle} required value={userForm.class_id} onChange={e => setUserForm({ ...userForm, class_id: e.target.value })}>
                   <option value="">-- Select Class (1 to 12) --</option>
                   {classes.map(c => <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>)}
                 </select>
@@ -381,7 +381,7 @@ const AdminDashboard = () => {
           <form onSubmit={handleCreateClass}>
             <input style={inputStyle} placeholder="Class Name (e.g. Class 1, Class 10, Class 12)" required value={classForm.class_name} onChange={e => setClassForm({ ...classForm, class_name: e.target.value })} />
             <input style={inputStyle} placeholder="Section (e.g. A, B, Science, Arts)" required value={classForm.section} onChange={e => setClassForm({ ...classForm, section: e.target.value })} />
-            <select style={inputStyle} value={classForm.teacher_id} onChange={e => setClassForm({ ...classForm, teacher_id: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} value={classForm.teacher_id} onChange={e => setClassForm({ ...classForm, teacher_id: e.target.value })}>
               <option value="">-- Assign Class TG (Teacher) --</option>
               {teachers.map(t => <option key={t.id} value={t.id}>{t.name} ({t.email})</option>)}
             </select>
@@ -391,12 +391,12 @@ const AdminDashboard = () => {
           <hr style={{ margin: '16px 0', border: 'none', borderTop: '1px solid #e2e8f0' }} />
           <h4 style={{ marginTop: 0 }}>Assign Subject Teacher (All Classes)</h4>
           <form onSubmit={handleAssignSubject}>
-            <select style={inputStyle} required value={subjectForm.class_id} onChange={e => setSubjectForm({ ...subjectForm, class_id: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} required value={subjectForm.class_id} onChange={e => setSubjectForm({ ...subjectForm, class_id: e.target.value })}>
               <option value="">-- Select Class --</option>
               {classes.map(c => <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>)}
             </select>
             <input style={inputStyle} placeholder="Subject (e.g. Maths, Physics, Hindi)" required value={subjectForm.subject_name} onChange={e => setSubjectForm({ ...subjectForm, subject_name: e.target.value })} />
-            <select style={inputStyle} required value={subjectForm.teacher_id} onChange={e => setSubjectForm({ ...subjectForm, teacher_id: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} required value={subjectForm.teacher_id} onChange={e => setSubjectForm({ ...subjectForm, teacher_id: e.target.value })}>
               <option value="">-- Select Subject Teacher --</option>
               {teachers.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
@@ -407,7 +407,7 @@ const AdminDashboard = () => {
         <div style={{ ...cardStyle, marginBottom: 0 }}>
           <h3 style={{ marginTop: 0 }}>Assign Student Fee / Fine</h3>
           <form onSubmit={handleCreateFee}>
-            <select style={inputStyle} required value={feeForm.student_id} onChange={e => setFeeForm({ ...feeForm, student_id: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} required value={feeForm.student_id} onChange={e => setFeeForm({ ...feeForm, student_id: e.target.value })}>
               <option value="">-- Select Student (Roll - Name - Father) --</option>
               {filteredStudents.map(s => (
                 <option key={s.id} value={s.id}>
@@ -428,7 +428,7 @@ const AdminDashboard = () => {
           <form onSubmit={handlePublishNotice}>
             <input style={inputStyle} placeholder="Notice Title" required value={noticeForm.title} onChange={e => setNoticeForm({ ...noticeForm, title: e.target.value })} />
             <textarea style={{ ...inputStyle, minHeight: '72px' }} placeholder="Description..." required value={noticeForm.description} onChange={e => setNoticeForm({ ...noticeForm, description: e.target.value })} />
-            <select style={inputStyle} value={noticeForm.target_role} onChange={e => setNoticeForm({ ...noticeForm, target_role: e.target.value })}>
+            <select className="force-dark-select" style={inputStyle} value={noticeForm.target_role} onChange={e => setNoticeForm({ ...noticeForm, target_role: e.target.value })}>
               <option value="all">All (Students & Teachers)</option>
               <option value="student">Students Only</option>
               <option value="teacher">Teachers Only</option>
@@ -461,7 +461,7 @@ const AdminDashboard = () => {
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.name}<br /><small style={{ color: '#64748b', fontWeight: 'normal' }}>{s.email}</small></td>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>{s.father_name || 'N/A'}</td>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
-                    <select
+                    <select className="force-dark-select"
                       value={s.class_id || ''}
                       onChange={e => handleChangeStudentClass(s.id, e.target.value)}
                       style={{ padding: '6px', borderRadius: '4px', border: '1px solid #0284c7', minWidth: '170px', fontWeight: 'bold' }}
@@ -507,7 +507,7 @@ const AdminDashboard = () => {
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{s.name}<br /><small style={{ color: '#64748b', fontWeight: 'normal' }}>{s.email}</small></td>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>{s.father_name || 'N/A'}</td>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
-                    <select
+                    <select className="force-dark-select"
                       value={s.class_id || ''}
                       onChange={e => handleChangeStudentClass(s.id, e.target.value)}
                       style={{ padding: '6px', borderRadius: '4px', border: '1px solid #0284c7', minWidth: '170px', fontWeight: 'bold' }}
@@ -648,7 +648,7 @@ const AdminDashboard = () => {
                 <tr key={c.id}>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{c.class_name} - {c.section}</td>
                   <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
-                    <select
+                    <select className="force-dark-select"
                       value={c.teacher_id || ''}
                       onChange={e => handleChangeClassTeacher(c.id, e.target.value)}
                       style={{ padding: '6px', borderRadius: '4px', border: '1px solid #94a3b8', width: '100%' }}
@@ -681,7 +681,7 @@ const AdminDashboard = () => {
                     <td style={{ padding: '8px', border: '1px solid #cbd5e1', fontWeight: 'bold' }}>{cs.class_name}-{cs.section}</td>
                     <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>{cs.subject_name}</td>
                     <td style={{ padding: '8px', border: '1px solid #cbd5e1' }}>
-                      <select
+                      <select className="force-dark-select"
                         value={cs.teacher_id || ''}
                         onChange={e => handleUpdateSubjectTeacher(cs.id, e.target.value)}
                         style={{ padding: '5px', borderRadius: '4px', border: '1px solid #94a3b8' }}
@@ -739,7 +739,7 @@ const AdminDashboard = () => {
           * पास हुए छात्रों को टिक करें और अगली क्लास (जैसे Class 1 → Class 2 ... Class 11 → Class 12) में भेजें। जो छात्र Fail हुए हैं उन्हें अनटिक रहने दें—वे उसी क्लास में रहेंगे। Class 12 पास छात्रों को <strong>Passout Archive</strong> में भेजें।
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '14px', alignItems: 'center' }}>
-          <select
+          <select className="force-dark-select"
             value={promoSourceClass}
             onChange={e => { setPromoSourceClass(e.target.value); setSelectedPromoIds([]); }}
             style={{ padding: '8px', borderRadius: '6px', border: '1px solid #94a3b8', minWidth: '200px' }}
@@ -748,7 +748,7 @@ const AdminDashboard = () => {
             {classes.map(c => <option key={c.id} value={c.id}>{c.class_name} - {c.section}</option>)}
           </select>
 
-          <select
+          <select className="force-dark-select"
             value={promoTargetClass}
             onChange={e => setPromoTargetClass(e.target.value)}
             style={{ padding: '8px', borderRadius: '6px', border: '1px solid #94a3b8', minWidth: '200px' }}
@@ -864,6 +864,7 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
 
 
 

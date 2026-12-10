@@ -122,7 +122,7 @@ const ClassDirectory = () => {
             <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '6px', color: '#1e3a8a' }}>
               Step 1: Select Class (Class 1 to 12)
             </label>
-            <select
+            <select className="force-dark-select"
               value={selectedClassName}
               onChange={e => handleClassChange(e.target.value)}
               style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '2px solid #3b82f6', fontSize: '15px', fontWeight: 'bold', background: '#fff' }}
@@ -138,7 +138,7 @@ const ClassDirectory = () => {
             <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '6px', color: '#6b21a8' }}>
               Step 2: Select Section
             </label>
-            <select
+            <select className="force-dark-select"
               value={selectedSectionId}
               onChange={e => handleSectionChange(e.target.value)}
               disabled={!selectedClassName}
@@ -332,4 +332,5 @@ const ClassDirectory = () => {
 };
 
 export default ClassDirectory;
+
 

@@ -122,3 +122,13 @@ textarea {
   color: #0f172a !important;
   background-color: #ffffff !important;
 }
+
+select.force-dark-select,
+select.force-dark-select option,
+html body select,
+html body select option {
+  color-scheme: light !important;
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #000000 !important;
+}

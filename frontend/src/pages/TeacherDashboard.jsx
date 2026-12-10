@@ -149,7 +149,7 @@ const TeacherDashboard = () => {
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '20px' }}>
               <div>
                 <label style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>Select Class</label>
-                <select
+                <select className="force-dark-select"
                   value={selectedClass}
                   onChange={(e) => setSelectedClass(e.target.value)}
                   style={{ padding: '8px 12px', borderRadius: '4px', border: '1px solid #9ca3af', minWidth: '180px' }}
@@ -268,4 +268,5 @@ const TeacherDashboard = () => {
 };
 
 export default TeacherDashboard;
+
 
