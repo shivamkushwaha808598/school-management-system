@@ -258,14 +258,21 @@ const AdminDashboard = () => {
 
   // Search matching helper (Name, Father Name, Roll Number)
   const matchesSearch = (item) => {
-    const q = searchQuery.trim().toLowerCase();
-    const classMatch = !selectedClassFilter || (selectedClassFilter.startsWith('name:') ? (item.class_name === selectedClassFilter.replace('name:', '')) : String(item.class_id) === String(selectedClassFilter));
-    if (!classMatch) return false;
+    const q = String(searchQuery || '').trim().toLowerCase();
+    if (selectedClassFilter) {
+      if (selectedClassFilter.startsWith('name:')) {
+        const targetName = selectedClassFilter.replace('name:', '').trim().toLowerCase();
+        if (String(item.class_name || '').trim().toLowerCase() !== targetName) return false;
+      } else {
+        if (String(item.class_id || '') !== String(selectedClassFilter)) return false;
+      }
+    }
     if (!q) return true;
-    const name = (item.name || item.student_name || '').toLowerCase();
-    const father = (item.father_name || '').toLowerCase();
-    const roll = (item.roll_number || '').toLowerCase();
-    return name.includes(q) || father.includes(q) || roll.includes(q);
+    const name = String(item.name || item.student_name || '').toLowerCase();
+    const father = String(item.father_name || '').toLowerCase();
+    const roll = String(item.roll_number || '').toLowerCase();
+    const email = String(item.email || item.student_email || '').toLowerCase();
+    return name.includes(q) || father.includes(q) || roll.includes(q) || email.includes(q);
   };
 
   const filteredStudents = students.filter(matchesSearch);
@@ -864,6 +871,7 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
+
 
 
 

@@ -84,7 +84,7 @@ router.get('/users', async (req, res) => {
              FROM users u LEFT JOIN classes c ON u.class_id = c.id WHERE 1=1`;
     const params = [];
     if (role) { q += ' AND u.role = ?'; params.push(role); }
-    if (status) { q += " AND COALESCE(u.status, 'active') = ?"; params.push(status); }
+    if (status) { q += " AND COALESCE(NULLIF(TRIM(u.status), ''), 'active') = ?"; params.push(status); }
     q += ' ORDER BY u.roll_number ASC, u.id DESC';
     const [users] = await db.query(q, params);
     res.json(users);
@@ -348,3 +348,4 @@ router.get('/enquiries', async (req, res) => {
 });
 
 module.exports = router;
+
